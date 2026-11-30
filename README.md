@@ -6,6 +6,11 @@ The 1.0 release line retains the capture boundaries below. Release assets are
 published only after native tests, an authorized live-PBX campaign and independent
 review; a branch or successful build alone is not a released version.
 
+The Capture Agent forwards packets; it does not process calls into CDRs or run the
+Portal. For local SIP processing and CDR delivery to a central Portal, see
+[VoxyWatch Node](https://github.com/VoxyWatch/voxywatch-node). For an all-in-one
+installation, see [VoxyWatch Portal setup](https://github.com/VoxyWatch/publish/blob/main/INITIAL_SETUP_CHANNELS.md).
+
 Capture agent for **VoxyWatch**. It can run on a host with a dedicated SPAN/RSPAN
 NIC, receive supported ERSPAN or AWS VXLAN traffic, or run beside a PBX/SBC. It
 **sniffs observable network packets** (passively, without changing PBX/SBC
@@ -23,9 +28,8 @@ is complete and eligible; the Capture Agent never reconstructs or decrypts audio
   limit; inspect the counters.
 - RTP is SDP-learned by default. Use explicit trusted CIDRs as a recommended
   guard for broad heuristic capture; an empty list means all networks.
-- **It does not modify the SBC.** Compatibility depends on the available mirror,
-  interface selection, traffic visibility, capture loss, and supported packet forms;
-  it is not a claim that every PBX has been tested.
+- **It does not modify the SBC.** Choose an interface that sees the traffic and
+  use capture counters plus a known call to check what arrived at the receiver.
 - SRTP remains encrypted and is not decoded. HEP transport supports UDP or TCP,
   not TLS; use a private, protected network path. TCP payloads are forwarded as
   packet-local segments: the Capture Agent does not reassemble TCP streams or IP fragments.
